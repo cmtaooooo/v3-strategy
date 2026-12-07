@@ -1,0 +1,666 @@
+{
+  "spec": {
+    "version": "m2-baseline-v3",
+    "description": "Candidate B-Simpler: 4h TakerFlow(3>0.54/<0.46) + EMA20 + RP + |L-S|<=4 + T120 + D3_pool_breadth_soft50 + Ext3_5bps (no NATR band, no Inhouse_Sent_A; 2.5x primary (1.25x scale), 2.0x conservative, 1.5x ref)",
+    "rules": [
+      "T120",
+      "D3_pool_breadth_soft50",
+      "Ext3_5bps"
+    ],
+    "tf": "4h",
+    "taker_buy_ma_bars": 3,
+    "taker_buy_threshold": 0.54,
+    "ema_period": 20,
+    "atr_period": 14,
+    "tp_atr_mult": 4.0,
+    "sl_atr_mult": 2.0,
+    "max_hold_hours": 120,
+    "max_slots": 6,
+    "sizing_mode": "risk_parity",
+    "max_net_imbalance": 4,
+    "natr_min_pct": 0.0,
+    "natr_max_pct": 100.0,
+    "primary_scale": 1.25,
+    "primary_leverage": 2.5,
+    "primary_risk_per_trade_pct": 0.02,
+    "primary_max_slot_lev": 0.6666666666666667,
+    "conservative_leverage": 2.0,
+    "conservative_risk_per_trade_pct": 0.016,
+    "conservative_max_slot_lev": 0.5333333333333333,
+    "reference_leverage": 1.5,
+    "reference_risk_per_trade_pct": 0.012,
+    "reference_max_slot_lev": 0.4,
+    "eval_start": "2022-01-01",
+    "oos_start": "2025-01-01",
+    "eval_end": "2026-12-04",
+    "total_days": 1799
+  },
+  "results": {
+    "dev8": {
+      "primary_2_5x": {
+        "rebate_taker": {
+          "total_return_pct": 808.79,
+          "cagr_pct": 56.53,
+          "is_22_24_pct": 221.47,
+          "oos_25_26_pct": 182.69,
+          "mdd_pct": -34.55,
+          "sharpe": 1.4,
+          "calmar": 1.64,
+          "avg_gross_lev": 0.45,
+          "trades_per_day": 0.5,
+          "profit_factor": 1.32,
+          "win_rate_pct": 46.88,
+          "annual_pct": {
+            "2022": 88.23,
+            "2023": 1.99,
+            "2024": 67.44,
+            "2025": 49.0,
+            "2026": 89.74
+          },
+          "total_trades": 898,
+          "final_nav": 9.0879,
+          "exit_reasons": {
+            "SL": 412,
+            "TIME": 235,
+            "TP": 251
+          }
+        },
+        "full_taker": {
+          "total_return_pct": 678.42,
+          "cagr_pct": 51.68,
+          "is_22_24_pct": 199.7,
+          "oos_25_26_pct": 159.74,
+          "mdd_pct": -35.31,
+          "sharpe": 1.31,
+          "calmar": 1.46,
+          "avg_gross_lev": 0.45,
+          "trades_per_day": 0.5,
+          "profit_factor": 1.3,
+          "win_rate_pct": 46.66,
+          "annual_pct": {
+            "2022": 85.12,
+            "2023": -0.92,
+            "2024": 63.39,
+            "2025": 44.14,
+            "2026": 80.21
+          },
+          "total_trades": 898,
+          "final_nav": 7.7842,
+          "exit_reasons": {
+            "SL": 412,
+            "TIME": 235,
+            "TP": 251
+          }
+        }
+      },
+      "conservative_2_0x": {
+        "rebate_taker": {
+          "total_return_pct": 531.76,
+          "cagr_pct": 45.39,
+          "is_22_24_pct": 161.35,
+          "oos_25_26_pct": 141.73,
+          "mdd_pct": -28.62,
+          "sharpe": 1.41,
+          "calmar": 1.59,
+          "avg_gross_lev": 0.36,
+          "trades_per_day": 0.5,
+          "profit_factor": 1.35,
+          "win_rate_pct": 47.16,
+          "annual_pct": {
+            "2022": 67.32,
+            "2023": 2.28,
+            "2024": 52.7,
+            "2025": 39.24,
+            "2026": 73.62
+          },
+          "total_trades": 897,
+          "final_nav": 6.3176,
+          "exit_reasons": {
+            "SL": 411,
+            "TIME": 234,
+            "TP": 252
+          }
+        },
+        "full_taker": {
+          "total_return_pct": 458.07,
+          "cagr_pct": 41.78,
+          "is_22_24_pct": 147.08,
+          "oos_25_26_pct": 125.86,
+          "mdd_pct": -29.28,
+          "sharpe": 1.33,
+          "calmar": 1.43,
+          "avg_gross_lev": 0.36,
+          "trades_per_day": 0.5,
+          "profit_factor": 1.32,
+          "win_rate_pct": 46.93,
+          "annual_pct": {
+            "2022": 65.1,
+            "2023": -0.06,
+            "2024": 49.74,
+            "2025": 35.59,
+            "2026": 66.59
+          },
+          "total_trades": 897,
+          "final_nav": 5.5807,
+          "exit_reasons": {
+            "SL": 411,
+            "TIME": 234,
+            "TP": 252
+          }
+        }
+      }
+    },
+    "val8_eth": {
+      "primary_2_5x": {
+        "rebate_taker": {
+          "total_return_pct": 1120.94,
+          "cagr_pct": 66.2,
+          "is_22_24_pct": 314.02,
+          "oos_25_26_pct": 194.9,
+          "mdd_pct": -32.59,
+          "sharpe": 1.56,
+          "calmar": 2.03,
+          "avg_gross_lev": 0.48,
+          "trades_per_day": 0.55,
+          "profit_factor": 1.26,
+          "win_rate_pct": 46.08,
+          "annual_pct": {
+            "2022": 162.59,
+            "2023": 13.34,
+            "2024": 39.1,
+            "2025": 110.67,
+            "2026": 39.99
+          },
+          "total_trades": 981,
+          "final_nav": 12.2094,
+          "exit_reasons": {
+            "SL": 455,
+            "TIME": 244,
+            "TP": 282
+          }
+        },
+        "full_taker": {
+          "total_return_pct": 938.13,
+          "cagr_pct": 60.82,
+          "is_22_24_pct": 286.29,
+          "oos_25_26_pct": 168.74,
+          "mdd_pct": -35.13,
+          "sharpe": 1.47,
+          "calmar": 1.73,
+          "avg_gross_lev": 0.48,
+          "trades_per_day": 0.55,
+          "profit_factor": 1.24,
+          "win_rate_pct": 45.97,
+          "annual_pct": {
+            "2022": 156.72,
+            "2023": 10.12,
+            "2024": 36.64,
+            "2025": 102.81,
+            "2026": 32.51
+          },
+          "total_trades": 981,
+          "final_nav": 10.3813,
+          "exit_reasons": {
+            "SL": 455,
+            "TIME": 244,
+            "TP": 282
+          }
+        }
+      },
+      "conservative_2_0x": {
+        "rebate_taker": {
+          "total_return_pct": 685.12,
+          "cagr_pct": 51.95,
+          "is_22_24_pct": 220.46,
+          "oos_25_26_pct": 145.0,
+          "mdd_pct": -26.58,
+          "sharpe": 1.57,
+          "calmar": 1.95,
+          "avg_gross_lev": 0.39,
+          "trades_per_day": 0.55,
+          "profit_factor": 1.29,
+          "win_rate_pct": 46.08,
+          "annual_pct": {
+            "2022": 119.48,
+            "2023": 11.19,
+            "2024": 31.32,
+            "2025": 84.47,
+            "2026": 32.82
+          },
+          "total_trades": 981,
+          "final_nav": 7.8512,
+          "exit_reasons": {
+            "SL": 455,
+            "TIME": 244,
+            "TP": 282
+          }
+        },
+        "full_taker": {
+          "total_return_pct": 589.45,
+          "cagr_pct": 47.99,
+          "is_22_24_pct": 203.14,
+          "oos_25_26_pct": 127.43,
+          "mdd_pct": -28.79,
+          "sharpe": 1.48,
+          "calmar": 1.67,
+          "avg_gross_lev": 0.39,
+          "trades_per_day": 0.55,
+          "profit_factor": 1.27,
+          "win_rate_pct": 45.97,
+          "annual_pct": {
+            "2022": 115.53,
+            "2023": 8.65,
+            "2024": 29.45,
+            "2025": 78.93,
+            "2026": 27.11
+          },
+          "total_trades": 981,
+          "final_nav": 6.8945,
+          "exit_reasons": {
+            "SL": 455,
+            "TIME": 244,
+            "TP": 282
+          }
+        }
+      }
+    },
+    "val8_mid": {
+      "primary_2_5x": {
+        "rebate_taker": {
+          "total_return_pct": 279.75,
+          "cagr_pct": 31.12,
+          "is_22_24_pct": 405.53,
+          "oos_25_26_pct": -24.88,
+          "mdd_pct": -59.1,
+          "sharpe": 0.83,
+          "calmar": 0.53,
+          "avg_gross_lev": 0.65,
+          "trades_per_day": 0.77,
+          "profit_factor": 1.07,
+          "win_rate_pct": 42.98,
+          "annual_pct": {
+            "2022": 193.83,
+            "2023": 15.2,
+            "2024": 49.35,
+            "2025": -5.11,
+            "2026": -20.84
+          },
+          "total_trades": 1382,
+          "final_nav": 3.7975,
+          "exit_reasons": {
+            "SL": 708,
+            "TIME": 331,
+            "TP": 343
+          }
+        },
+        "full_taker": {
+          "total_return_pct": 203.05,
+          "cagr_pct": 25.25,
+          "is_22_24_pct": 357.64,
+          "oos_25_26_pct": -33.78,
+          "mdd_pct": -62.54,
+          "sharpe": 0.72,
+          "calmar": 0.4,
+          "avg_gross_lev": 0.65,
+          "trades_per_day": 0.77,
+          "profit_factor": 1.06,
+          "win_rate_pct": 42.84,
+          "annual_pct": {
+            "2022": 183.98,
+            "2023": 11.63,
+            "2024": 44.37,
+            "2025": -10.47,
+            "2026": -26.04
+          },
+          "total_trades": 1382,
+          "final_nav": 3.0305,
+          "exit_reasons": {
+            "SL": 708,
+            "TIME": 331,
+            "TP": 343
+          }
+        }
+      },
+      "conservative_2_0x": {
+        "rebate_taker": {
+          "total_return_pct": 214.14,
+          "cagr_pct": 26.16,
+          "is_22_24_pct": 280.48,
+          "oos_25_26_pct": -17.44,
+          "mdd_pct": -50.2,
+          "sharpe": 0.83,
+          "calmar": 0.52,
+          "avg_gross_lev": 0.52,
+          "trades_per_day": 0.77,
+          "profit_factor": 1.09,
+          "win_rate_pct": 42.98,
+          "annual_pct": {
+            "2022": 141.46,
+            "2023": 13.01,
+            "2024": 39.44,
+            "2025": -1.82,
+            "2026": -15.91
+          },
+          "total_trades": 1382,
+          "final_nav": 3.1414,
+          "exit_reasons": {
+            "SL": 708,
+            "TIME": 331,
+            "TP": 343
+          }
+        },
+        "full_taker": {
+          "total_return_pct": 162.27,
+          "cagr_pct": 21.62,
+          "is_22_24_pct": 251.34,
+          "oos_25_26_pct": -25.35,
+          "mdd_pct": -53.57,
+          "sharpe": 0.72,
+          "calmar": 0.4,
+          "avg_gross_lev": 0.52,
+          "trades_per_day": 0.77,
+          "profit_factor": 1.07,
+          "win_rate_pct": 42.84,
+          "annual_pct": {
+            "2022": 134.95,
+            "2023": 10.2,
+            "2024": 35.71,
+            "2025": -6.28,
+            "2026": -20.36
+          },
+          "total_trades": 1382,
+          "final_nav": 2.6227,
+          "exit_reasons": {
+            "SL": 708,
+            "TIME": 331,
+            "TP": 343
+          }
+        }
+      }
+    },
+    "val16": {
+      "primary_2_5x": {
+        "rebate_taker": {
+          "total_return_pct": 1371.17,
+          "cagr_pct": 72.61,
+          "is_22_24_pct": 573.59,
+          "oos_25_26_pct": 118.41,
+          "mdd_pct": -45.22,
+          "sharpe": 1.34,
+          "calmar": 1.61,
+          "avg_gross_lev": 0.84,
+          "trades_per_day": 1.02,
+          "profit_factor": 1.13,
+          "win_rate_pct": 43.88,
+          "annual_pct": {
+            "2022": 381.48,
+            "2023": 7.96,
+            "2024": 29.59,
+            "2025": 67.03,
+            "2026": 30.75
+          },
+          "total_trades": 1837,
+          "final_nav": 14.7117,
+          "exit_reasons": {
+            "SL": 907,
+            "TIME": 446,
+            "TP": 484
+          }
+        },
+        "full_taker": {
+          "total_return_pct": 998.69,
+          "cagr_pct": 62.68,
+          "is_22_24_pct": 488.61,
+          "oos_25_26_pct": 86.66,
+          "mdd_pct": -48.57,
+          "sharpe": 1.22,
+          "calmar": 1.29,
+          "avg_gross_lev": 0.84,
+          "trades_per_day": 1.02,
+          "profit_factor": 1.11,
+          "win_rate_pct": 43.71,
+          "annual_pct": {
+            "2022": 360.99,
+            "2023": 2.86,
+            "2024": 24.15,
+            "2025": 55.29,
+            "2026": 20.19
+          },
+          "total_trades": 1837,
+          "final_nav": 10.9869,
+          "exit_reasons": {
+            "SL": 907,
+            "TIME": 446,
+            "TP": 484
+          }
+        }
+      },
+      "conservative_2_0x": {
+        "rebate_taker": {
+          "total_return_pct": 849.57,
+          "cagr_pct": 57.93,
+          "is_22_24_pct": 395.07,
+          "oos_25_26_pct": 91.81,
+          "mdd_pct": -37.66,
+          "sharpe": 1.34,
+          "calmar": 1.54,
+          "avg_gross_lev": 0.67,
+          "trades_per_day": 1.02,
+          "profit_factor": 1.14,
+          "win_rate_pct": 43.9,
+          "annual_pct": {
+            "2022": 261.11,
+            "2023": 9.8,
+            "2024": 24.87,
+            "2025": 55.82,
+            "2026": 23.08
+          },
+          "total_trades": 1836,
+          "final_nav": 9.4957,
+          "exit_reasons": {
+            "SL": 906,
+            "TIME": 446,
+            "TP": 484
+          }
+        },
+        "full_taker": {
+          "total_return_pct": 651.82,
+          "cagr_pct": 50.62,
+          "is_22_24_pct": 344.49,
+          "oos_25_26_pct": 69.14,
+          "mdd_pct": -40.72,
+          "sharpe": 1.22,
+          "calmar": 1.24,
+          "avg_gross_lev": 0.67,
+          "trades_per_day": 1.02,
+          "profit_factor": 1.13,
+          "win_rate_pct": 43.74,
+          "annual_pct": {
+            "2022": 248.73,
+            "2023": 5.65,
+            "2024": 20.66,
+            "2025": 47.0,
+            "2026": 15.06
+          },
+          "total_trades": 1836,
+          "final_nav": 7.5182,
+          "exit_reasons": {
+            "SL": 906,
+            "TIME": 446,
+            "TP": 484
+          }
+        }
+      }
+    },
+    "multi12": {
+      "primary_2_5x": {
+        "rebate_taker": {
+          "total_return_pct": 3064.62,
+          "cagr_pct": 101.66,
+          "is_22_24_pct": 666.91,
+          "oos_25_26_pct": 312.65,
+          "mdd_pct": -30.23,
+          "sharpe": 1.84,
+          "calmar": 3.36,
+          "avg_gross_lev": 0.58,
+          "trades_per_day": 0.65,
+          "profit_factor": 1.32,
+          "win_rate_pct": 46.65,
+          "annual_pct": {
+            "2022": 247.62,
+            "2023": 32.33,
+            "2024": 66.71,
+            "2025": 96.12,
+            "2026": 110.41
+          },
+          "total_trades": 1164,
+          "final_nav": 31.6462,
+          "exit_reasons": {
+            "SL": 535,
+            "TIME": 284,
+            "TP": 345
+          }
+        },
+        "full_taker": {
+          "total_return_pct": 2485.87,
+          "cagr_pct": 93.55,
+          "is_22_24_pct": 600.39,
+          "oos_25_26_pct": 269.2,
+          "mdd_pct": -31.62,
+          "sharpe": 1.74,
+          "calmar": 2.96,
+          "avg_gross_lev": 0.58,
+          "trades_per_day": 0.65,
+          "profit_factor": 1.29,
+          "win_rate_pct": 46.39,
+          "annual_pct": {
+            "2022": 238.35,
+            "2023": 27.85,
+            "2024": 61.91,
+            "2025": 87.34,
+            "2026": 97.08
+          },
+          "total_trades": 1164,
+          "final_nav": 25.8587,
+          "exit_reasons": {
+            "SL": 535,
+            "TIME": 284,
+            "TP": 345
+          }
+        }
+      },
+      "conservative_2_0x": {
+        "rebate_taker": {
+          "total_return_pct": 1623.26,
+          "cagr_pct": 78.24,
+          "is_22_24_pct": 431.22,
+          "oos_25_26_pct": 224.4,
+          "mdd_pct": -24.81,
+          "sharpe": 1.84,
+          "calmar": 3.15,
+          "avg_gross_lev": 0.47,
+          "trades_per_day": 0.65,
+          "profit_factor": 1.34,
+          "win_rate_pct": 46.65,
+          "annual_pct": {
+            "2022": 175.66,
+            "2023": 26.07,
+            "2024": 52.85,
+            "2025": 74.99,
+            "2026": 85.38
+          },
+          "total_trades": 1164,
+          "final_nav": 17.2326,
+          "exit_reasons": {
+            "SL": 535,
+            "TIME": 284,
+            "TP": 345
+          }
+        },
+        "full_taker": {
+          "total_return_pct": 1365.75,
+          "cagr_pct": 72.48,
+          "is_22_24_pct": 393.97,
+          "oos_25_26_pct": 196.73,
+          "mdd_pct": -26.01,
+          "sharpe": 1.75,
+          "calmar": 2.79,
+          "avg_gross_lev": 0.47,
+          "trades_per_day": 0.65,
+          "profit_factor": 1.32,
+          "win_rate_pct": 46.39,
+          "annual_pct": {
+            "2022": 169.74,
+            "2023": 22.64,
+            "2024": 49.32,
+            "2025": 68.69,
+            "2026": 75.91
+          },
+          "total_trades": 1164,
+          "final_nav": 14.6575,
+          "exit_reasons": {
+            "SL": 535,
+            "TIME": 284,
+            "TP": 345
+          }
+        }
+      },
+      "reference_1_5x": {
+        "rebate_taker": {
+          "total_return_pct": 801.06,
+          "cagr_pct": 56.26,
+          "is_22_24_pct": 260.84,
+          "oos_25_26_pct": 149.71,
+          "mdd_pct": -19.09,
+          "sharpe": 1.85,
+          "calmar": 2.95,
+          "avg_gross_lev": 0.35,
+          "trades_per_day": 0.65,
+          "profit_factor": 1.37,
+          "win_rate_pct": 46.65,
+          "annual_pct": {
+            "2022": 116.79,
+            "2023": 19.67,
+            "2024": 39.09,
+            "2025": 54.56,
+            "2026": 61.56
+          },
+          "total_trades": 1164,
+          "final_nav": 9.0106,
+          "exit_reasons": {
+            "SL": 535,
+            "TIME": 284,
+            "TP": 345
+          }
+        },
+        "full_taker": {
+          "total_return_pct": 697.88,
+          "cagr_pct": 52.45,
+          "is_22_24_pct": 241.65,
+          "oos_25_26_pct": 133.53,
+          "mdd_pct": -20.06,
+          "sharpe": 1.76,
+          "calmar": 2.62,
+          "avg_gross_lev": 0.35,
+          "trades_per_day": 0.65,
+          "profit_factor": 1.34,
+          "win_rate_pct": 46.39,
+          "annual_pct": {
+            "2022": 113.27,
+            "2023": 17.21,
+            "2024": 36.67,
+            "2025": 50.36,
+            "2026": 55.31
+          },
+          "total_trades": 1164,
+          "final_nav": 7.9788,
+          "exit_reasons": {
+            "SL": 535,
+            "TIME": 284,
+            "TP": 345
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+[Unit]
+Description=V3 hourly round (initially dry)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=v3
+WorkingDirectory=/opt/v3/btc-agent
+StateDirectory=v3
+Environment=V3_WORKDIR=/var/lib/v3
+PassEnvironment=GATE_API_KEY GATE_API_SECRET BARK_URL V3_BREAKER_DRAWDOWN
+ExecStart=/opt/v3/btc-agent/.venv/bin/python -m live.runner --mode dry

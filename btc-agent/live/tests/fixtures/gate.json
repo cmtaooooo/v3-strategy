@@ -1,0 +1,11 @@
+{
+  "account": {"total":"100.25","unrealised_pnl":"-0.25","in_dual_mode":false,"margin_mode":0,"position_mode":"single","user":1234},
+  "spec": {"name":"ETH_USDT","quanto_multiplier":"0.01","order_size_min":"0.1","order_price_round":"0.01","enable_decimal":true},
+  "position": {"contract":"ETH_USDT","size":"12","mode":"single","leverage":"0","pos_margin_mode":"cross","entry_price":"2001.20","value":"240.144","open_time":1735689630},
+  "order": {"id":1234567,"status":"finished","finish_as":"filled","text":"t-2025010100-ETH","fill_price":"2001.20","finish_time":1735689630.1},
+  "fills": [
+    {"order_id":"1234567","contract":"ETH_USDT","create_time":1735689630.1,"price":"2001.20","size":"10","close_size":"0","fee":"0.07"},
+    {"order_id":"1234567","contract":"ETH_USDT","create_time":1735689630.0,"price":"2001.20","size":"2","close_size":"0","fee":"0.02"}
+  ],
+  "trigger": {"id":4567,"order_type":"close-long-position","initial":{"contract":"ETH_USDT","is_reduce_only":true,"is_close":true},"trigger":{"price_type":0,"strategy_type":0,"price":"1991.20","rule":2},"status":"open"}
+}

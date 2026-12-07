@@ -1,0 +1,12 @@
+[Unit]
+Description=Prepare V3 signal hours one minute early and reconcile other hours at second 30
+
+[Timer]
+OnCalendar=*-*-* 03,07,11,15,19,23:59:00 UTC
+OnCalendar=*-*-* 01,02,03,05,06,07,09,10,11,13,14,15,17,18,19,21,22,23:00:30 UTC
+AccuracySec=1s
+Persistent=false
+Unit=v3-round.service
+
+[Install]
+WantedBy=timers.target

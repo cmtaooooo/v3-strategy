@@ -1,0 +1,18 @@
+[Unit]
+Description=V3 Gate position-close listener (live, not required for dry)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=v3
+WorkingDirectory=/opt/v3/btc-agent
+StateDirectory=v3
+Environment=V3_WORKDIR=/var/lib/v3
+PassEnvironment=GATE_API_KEY GATE_API_SECRET BARK_URL
+ExecStart=/opt/v3/btc-agent/.venv/bin/python -m live.runner --mode live --watch-exits
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
